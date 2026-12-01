@@ -23,7 +23,8 @@ from ghl.client import GHLClient
 
 REG = 'bootcamp registered'
 EMAIL_LOCATION = 'IyorbIIbJLsMLaqy8j1P'
-SHARED = ['bootcamp registered', 'bootcamp invited'] + [
+SHARED = ['bootcamp registered', 'bootcamp invited',
+          '11/30 replay text click'] + [
     '%s bootcamp click' % d for d in ('11/30', '12/01', '12/02', '12/03', '12/04')]
 
 
