@@ -22,8 +22,6 @@ logo, mark (the crest alone, used in the nav), dan, gex, a1, a2, a3.
 
 Still to confirm before this goes live
 --------------------------------------
-- The Kitchen Sink price is marked "price to confirm" on the page, because it
-  is currently level with Triple Trader Supercharged at $7,800.
 - Two places read "[period to confirm]" in the results section: replace them
   with the real date range of that trade log.
 - The free guide, cheat sheet and bootcamp replay cards have no links yet.
