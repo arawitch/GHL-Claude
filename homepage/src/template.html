@@ -178,10 +178,12 @@ td.r,th.r{text-align:right}
   padding:6px 14px; border-radius:99px; margin-bottom:14px}
 
 /* booking */
+/* GHL's form_embed.js sets the iframe height to fit its content. These rules are the
+   fallback if that script fails to load, so the calendar can never collapse. */
 .booking{background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden;
   min-height:780px; display:block}
-.booking iframe{width:100%; height:780px; min-height:780px; border:0; display:block; background:#fff}
-@media(max-width:620px){.booking,.booking iframe{min-height:900px; height:900px}}
+.booking iframe{width:100%; min-height:780px; border:0; display:block; background:#fff}
+@media(max-width:620px){.booking{min-height:1000px} .booking iframe{min-height:1000px}}
 
 /* faq */
 details{border-bottom:1px solid var(--line); padding:20px 0}
@@ -709,7 +711,8 @@ footer a:hover{color:var(--light)}
       <iframe
         src="https://api.leadconnectorhq.com/widget/booking/OGFUxfScXT8qm7pBJwA7"
         title="Book a University of Options strategy call"
-        loading="lazy"></iframe>
+        id="r9DT3YY1q547dPPYy4fg_1796922628897"
+        allow="payment"></iframe>
     </div>
   </div>
 </section>
@@ -828,6 +831,8 @@ footer a:hover{color:var(--light)}
     </div>
   </div>
 </footer>
+
+<script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
 
 <div class="stickybar">
   <a class="btn btn-ghost" href="https://course.signalpilot.bot/credit-spreads" rel="noopener">Free course</a>
