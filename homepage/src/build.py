@@ -13,6 +13,6 @@ for key, data_url in IMGS.items():
 if "{{IMG_" in html:
     sys.exit("a placeholder was left unfilled: " + html[html.index("{{IMG_"):][:40])
 
-out = HERE / "index.html"
+out = HERE.parent / "index.html"
 out.write_text(html)
 print(f"wrote {out} ({out.stat().st_size // 1024} KB)")
