@@ -1,0 +1,23 @@
+/* Checkout pages. Built by homepage/src/build_checkout.py - the colours and
+   fonts all come from styles.css, so change them there, not here. */
+.checkout{padding:56px 0 90px}
+.checkout h1{font-family:'Space Grotesk',Arial,sans-serif; font-size:clamp(34px,5vw,56px);
+  font-weight:700; line-height:1.05; margin-top:10px}
+.co-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  gap:30px; margin-top:40px; align-items:start}
+.co-summary .pkg{height:auto}
+.co-pay{background:var(--panel); border:1px solid var(--line); border-radius:20px;
+  padding:26px; display:block}
+.co-payhead{margin-bottom:18px}
+.co-payhead .small{color:var(--muted)}
+/* The checkout form is a page of GHL's own, so it cannot tell us its height.
+   These are fixed floors, set tall enough that the whole form fits without a
+   scrollbar inside the frame. If GHL ever adds fields, raise them. */
+.payframe{background:#fff; border-radius:14px; overflow:hidden; min-height:1220px}
+.payframe iframe{width:100%; min-height:1220px; border:0; display:block; background:#fff}
+.co-fallback{margin-top:14px; color:var(--muted)}
+.co-fallback a{color:var(--green)}
+@media(max-width:980px){
+  .co-grid{grid-template-columns:1fr}
+  .payframe,.payframe iframe{min-height:1340px}
+}
