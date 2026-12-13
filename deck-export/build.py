@@ -7,7 +7,7 @@ Full run, from the artifact:
   2. read its six uploaded images into <work>/blobs/<opaque_id>
   3. python3 -I make_pages.py        wraps each slide in a 1920x1080 page
   4. node render.js                  screenshots each at 2x, natural height
-  5. python3 -I build.py             scales to 16:9 and writes the two files
+  5. python3 -I build.py <work>      scales to 16:9 and writes the two files
 
 Nine slides are taller than 1080 at this zoom; step 5 scales each of those down
 to fit rather than cropping, so nothing is lost. The deck's own viewer fits
@@ -67,4 +67,5 @@ def main(work=WORK):
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else WORK)
