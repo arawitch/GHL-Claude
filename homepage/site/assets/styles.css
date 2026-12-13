@@ -19,7 +19,7 @@ p{margin:0}
 a{color:inherit}
 img{max-width:100%; display:block}
 .wrap{max-width:var(--max); margin:0 auto; padding:0 24px}
-section{padding:84px 0}
+section{padding:84px 0; scroll-margin-top:86px}
 section.tight{padding:56px 0}
 .alt{background:var(--ink2)}
 .deep{background:var(--green-deep)}
@@ -148,6 +148,13 @@ td.r,th.r{text-align:right}
 /* quotes */
 .quote{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px}
 .quote p{font-size:17px}
+.tp-head{display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:26px;
+  background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px 24px}
+.tp-score{font-family:'Space Grotesk',Arial,sans-serif; font-weight:700; font-size:30px; line-height:1}
+.tp-stars{color:#00B67A; letter-spacing:2px; font-size:19px}
+.tp-head a{color:var(--green); text-decoration:none; font-size:15px}
+.tp-head a:hover{text-decoration:underline}
+.quote .stars{color:#00B67A; letter-spacing:2px; font-size:15px; margin-bottom:10px}
 .quote .who{margin-top:12px; font-family:'Space Grotesk',Arial,sans-serif; font-size:12px;
   letter-spacing:.14em; text-transform:uppercase; color:var(--green)}
 

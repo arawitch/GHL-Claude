@@ -46,7 +46,7 @@ p{margin:0}
 a{color:inherit}
 img{max-width:100%; display:block}
 .wrap{max-width:var(--max); margin:0 auto; padding:0 24px}
-section{padding:84px 0}
+section{padding:84px 0; scroll-margin-top:86px}
 section.tight{padding:56px 0}
 .alt{background:var(--ink2)}
 .deep{background:var(--green-deep)}
@@ -175,6 +175,13 @@ td.r,th.r{text-align:right}
 /* quotes */
 .quote{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px}
 .quote p{font-size:17px}
+.tp-head{display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:26px;
+  background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px 24px}
+.tp-score{font-family:'Space Grotesk',Arial,sans-serif; font-weight:700; font-size:30px; line-height:1}
+.tp-stars{color:#00B67A; letter-spacing:2px; font-size:19px}
+.tp-head a{color:var(--green); text-decoration:none; font-size:15px}
+.tp-head a:hover{text-decoration:underline}
+.quote .stars{color:#00B67A; letter-spacing:2px; font-size:15px; margin-bottom:10px}
 .quote .who{margin-top:12px; font-family:'Space Grotesk',Arial,sans-serif; font-size:12px;
   letter-spacing:.14em; text-transform:uppercase; color:var(--green)}
 
@@ -534,6 +541,62 @@ footer a:hover{color:var(--light)}
   </div>
 </section>
 
+<!-- TRUSTPILOT -->
+<section id="reviews">
+  <div class="wrap">
+    <p class="eyebrow">Independent reviews</p>
+    <h2>What members say on Trustpilot.</h2>
+    <div class="tp-head">
+      <span class="tp-score">3.9</span>
+      <span class="tp-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+      <span style="color:var(--muted)">&ldquo;Great&rdquo; &middot; 150 reviews &middot; 77% rated us 4 or 5 stars</span>
+      <a href="https://www.trustpilot.com/review/universityofoptions.com" target="_blank" rel="noopener">Read every review on Trustpilot &rarr;</a>
+    </div>
+
+    <div class="grid g3" style="margin-top:26px">
+      <div class="quote">
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>&ldquo;Dan and his team are great teachers, innovators and leaders in the options trading world.&rdquo;</p>
+        <p class="who">Aaron Johnson &middot; 3 Aug 2026 &middot; Trustpilot</p>
+      </div>
+      <div class="quote">
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>&ldquo;The training modules were easy to follow and gave me a much better grasp of how the market works.&rdquo;</p>
+        <p class="who">Elisa Mason &middot; 30 Jul 2026 &middot; Trustpilot</p>
+      </div>
+      <div class="quote">
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>&ldquo;I liked that the lessons were organized step by step, so I never felt overwhelmed.&rdquo;</p>
+        <p class="who">Avery Brooklyn &middot; 27 Jul 2026 &middot; Trustpilot</p>
+      </div>
+      <div class="quote">
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>&ldquo;It encouraged me to focus on learning instead of rushing into trades.&rdquo;</p>
+        <p class="who">Lewis Holmes &middot; 28 Jul 2026 &middot; Trustpilot</p>
+      </div>
+      <div class="quote">
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>&ldquo;I would absolutely recommend University of Options to anyone serious about building trading skills.&rdquo;</p>
+        <p class="who">Isabella W. &middot; 20 Jul 2026 &middot; Trustpilot</p>
+      </div>
+      <div class="quote">
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>&ldquo;Trading is a lot to learn and UOO has given me the confidence that I will be successful.&rdquo;</p>
+        <p class="who">Kevin Ty Eden &middot; 16 Jul 2026 &middot; Trustpilot</p>
+      </div>
+    </div>
+
+    <!-- Live Trustpilot carousel, 4 and 5 star reviews. If it does not load, the cards above still stand. -->
+    <div class="trustpilot-widget" data-locale="en-US" data-template-id="53aa8912dec7e10d38f59f36"
+         data-businessunit-id="6595be7cf408836405aa48ab" data-style-height="150px" data-style-width="100%"
+         data-stars="4,5" data-review-languages="en" data-theme="dark" style="margin-top:26px">
+      <a href="https://www.trustpilot.com/review/universityofoptions.com" target="_blank" rel="noopener">Trustpilot</a>
+    </div>
+
+    <p class="small" style="margin-top:22px">Reviews are collected and published by Trustpilot, an independent review platform. The cards above show a selection of 4 and 5 star reviews; the score and review count are the live figures for every review, good and bad, and the link opens the full profile. Reviews describe individual experiences, are not verified trading results, and are not a promise of performance.</p>
+  </div>
+</section>
+
 <!-- PACKAGES -->
 <section id="packages" class="alt">
   <div class="wrap">
@@ -849,5 +912,6 @@ footer a:hover{color:var(--light)}
   <a class="btn btn-primary" href="#book">Book a call</a>
 </div>
 
+<script src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
 </body>
 </html>
