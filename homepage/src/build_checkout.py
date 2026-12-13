@@ -12,7 +12,7 @@ PIXEL = "577320660979506"
 
 TIERS = [
     dict(
-        slug="triple-trader", name="Triple Trader", badge="Entry",
+        slug="triple-trader", name="Triple Trader", badge="Entry", blanket=True,
         who="Your foundation for automated trading",
         price="$4,800", m12="$445", m24="$244",
         link="6b1ae692a7530328f0835727",
@@ -113,12 +113,7 @@ src="https://www.facebook.com/tr?id={pixel}&ev=PageView&noscript=1"></noscript>
           <p class="small" style="margin-top:12px">Illustrative only, at a 19.99% representative APR. Klarna is an independent lender: it decides approval and your actual rate, and it is not part of University of Options.</p>
         </div>
 
-        <div class="card refundcard" style="margin-top:16px">
-          <p class="kicker">Refunds &mdash; please read before you pay</p>
-          <p><strong>The software is non-refundable.</strong> Every package includes $4,800 of trading software: the Spreads bot, the Futures bot and Signal Pilot. That $4,800 of value is non-refundable once your access has been issued, and that applies to all three packages, whichever one you buy.</p>
-          <p style="margin-top:12px">The money back guarantee covers the <strong>education portion</strong> of the program only, and only where the conditions in the refund policy are met.</p>
-          <p class="small" style="margin-top:14px"><a href="https://www.universityofoptions.com/terms" rel="noopener">Terms &amp; conditions</a> &nbsp;&middot;&nbsp; <a href="https://go.universityofoptions.com/cancellation-632317" rel="noopener">120 day money back guarantee</a></p>
-        </div>
+{refund_card}
 
         <div class="card" style="margin-top:16px">
           <p class="kicker">What happens next</p>
@@ -131,7 +126,7 @@ src="https://www.facebook.com/tr?id={pixel}&ev=PageView&noscript=1"></noscript>
         <div class="co-payhead">
           <p class="kicker">Secure checkout</p>
           <p class="small">Card details are handled by our payment processor. We never see or store your card number.</p>
-          <p class="small co-agree">By completing this purchase you agree to the <a href="https://www.universityofoptions.com/terms" rel="noopener">terms and conditions</a> and the <a href="https://go.universityofoptions.com/cancellation-632317" rel="noopener">money back guarantee</a>. The $4,800 software portion of this package is <strong>non-refundable</strong>; the money back guarantee applies to the education portion only.</p>
+          {refund_agree}
         </div>
         <div class="payframe">
           <iframe src="https://link.fastpaydirect.com/payment-link/{link}"
@@ -184,7 +179,7 @@ src="https://www.facebook.com/tr?id={pixel}&ev=PageView&noscript=1"></noscript>
       <p><strong style="color:#8A9A92">Risk disclosure.</strong> University of Options provides education, trading tools and signals. Nothing we publish is personalised investment advice, and we are not acting as your broker, adviser or fiduciary.</p>
       <p>Options and futures trading involves substantial risk and is not suitable for every investor. You can lose more than your initial investment. Automated strategies do not remove that risk and can lose money in any market condition.</p>
       <p>Signals, indicators and picks are not guaranteed to be accurate or profitable. Signal Pilot does not auto-trade: you confirm every order, and fills are not guaranteed. An options-approved brokerage account is required.</p>
-      <p>By completing this purchase you agree to the terms and conditions, the money back guarantee and refund policy, and the disclaimers published at universityofoptions.com. The $4,800 software portion included in every package is non-refundable; the money back guarantee applies to the education portion of the program only.</p>
+      {refund_footer}
       <p style="margin-top:16px">© 2026 University of Options. All rights reserved.</p>
     </div>
   </div>
@@ -226,6 +221,51 @@ CSS = """/* Checkout pages. Built by homepage/src/build_checkout.py - the colour
 }
 """
 
+LEGAL_LINKS = ('<p class="small" style="margin-top:14px">'
+               '<a href="https://www.universityofoptions.com/terms" rel="noopener">Terms &amp; conditions</a>'
+               ' &nbsp;&middot;&nbsp; '
+               '<a href="https://go.universityofoptions.com/cancellation-632317" rel="noopener">120 day money back guarantee</a></p>')
+
+# The entry package is $4,800 and the software in it is valued at $4,800, so
+# there is no education portion left to refund: it is sold as a final sale.
+# The two larger packages carry an education portion that the guarantee covers.
+BLANKET_CARD = f"""        <div class="card refundcard" style="margin-top:16px">
+          <p class="kicker">Refunds &mdash; please read before you pay</p>
+          <p><strong>This package is non-refundable.</strong> Triple Trader is $4,800, and that is the value of the trading software it gives you: the Spreads bot, the Futures bot and Signal Pilot. Once your access has been issued the purchase is final, and the money back guarantee does not apply to it.</p>
+          <p style="margin-top:12px">If you would rather buy on a guarantee, the <a href="/checkout/triple-trader-pro/" style="color:var(--green)">Triple Trader Pro</a> and <a href="/checkout/triple-trader-elite/" style="color:var(--green)">Triple Trader Elite</a> packages include the education program, and the guarantee covers that part of them.</p>
+          <p class="small" style="margin-top:14px"><a href="https://www.universityofoptions.com/terms" rel="noopener">Terms &amp; conditions</a></p>
+        </div>
+"""
+
+SPLIT_CARD = f"""        <div class="card refundcard" style="margin-top:16px">
+          <p class="kicker">Refunds &mdash; please read before you pay</p>
+          <p><strong>The software is non-refundable.</strong> This package includes $4,800 of trading software: the Spreads bot, the Futures bot and Signal Pilot. That $4,800 of value is non-refundable once your access has been issued.</p>
+          <p style="margin-top:12px">The money back guarantee covers the <strong>education portion</strong> of the program only, and only where the conditions in the guarantee are met.</p>
+          {LEGAL_LINKS}
+        </div>
+"""
+
+BLANKET_AGREE = ('<p class="small co-agree">By completing this purchase you agree to the '
+                 '<a href="https://www.universityofoptions.com/terms" rel="noopener">terms and conditions</a>. '
+                 'This package is <strong>non-refundable</strong>: it is $4,800 of trading software, '
+                 'the purchase is final once access is issued, and the money back guarantee does not apply to it.</p>')
+
+SPLIT_AGREE = ('<p class="small co-agree">By completing this purchase you agree to the '
+               '<a href="https://www.universityofoptions.com/terms" rel="noopener">terms and conditions</a> and the '
+               '<a href="https://go.universityofoptions.com/cancellation-632317" rel="noopener">money back guarantee</a>. '
+               'The $4,800 software portion of this package is <strong>non-refundable</strong>; '
+               'the money back guarantee applies to the education portion only.</p>')
+
+BLANKET_FOOTER = ('<p>By completing this purchase you agree to the terms and conditions, refund policy and '
+                  'disclaimers published at universityofoptions.com. Triple Trader is $4,800 of trading software '
+                  'and is non-refundable once access has been issued; the money back guarantee does not apply to '
+                  'this package.</p>')
+
+SPLIT_FOOTER = ('<p>By completing this purchase you agree to the terms and conditions, the money back guarantee '
+                'and refund policy, and the disclaimers published at universityofoptions.com. The $4,800 software '
+                'portion included in every package is non-refundable; the money back guarantee applies to the '
+                'education portion of the program only.</p>')
+
 
 def build():
     (ROOT / "assets" / "checkout.css").write_text(CSS, encoding="utf8")
@@ -234,6 +274,7 @@ def build():
         tag = f'<span class="tag">{t["badge"]}</span>' if feature else ""
         items = "\n".join(f"            <li>{html.escape(i)}</li>" for i in t["items"])
         value = int(re.sub(r"[^0-9]", "", t["price"]))
+        blanket = t.get("blanket", False)
         out = ROOT / "checkout" / t["slug"]
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(PAGE.format(
@@ -241,7 +282,10 @@ def build():
             whostyle=' style="color:#BFE6D1"' if feature else "",
             amountstyle=' style="color:#fff"' if feature else "",
             notestyle=' style="color:#A9D8BF"' if feature else "",
-            **{k: v for k, v in t.items() if k != "items"}), encoding="utf8")
+            refund_card=BLANKET_CARD if blanket else SPLIT_CARD,
+            refund_agree=BLANKET_AGREE if blanket else SPLIT_AGREE,
+            refund_footer=BLANKET_FOOTER if blanket else SPLIT_FOOTER,
+            **{k: v for k, v in t.items() if k not in ("items", "blanket")}), encoding="utf8")
         print("wrote", out / "index.html")
 
 
