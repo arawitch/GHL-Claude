@@ -113,6 +113,13 @@ src="https://www.facebook.com/tr?id={pixel}&ev=PageView&noscript=1"></noscript>
           <p class="small" style="margin-top:12px">Illustrative only, at a 19.99% representative APR. Klarna is an independent lender: it decides approval and your actual rate, and it is not part of University of Options.</p>
         </div>
 
+        <div class="card refundcard" style="margin-top:16px">
+          <p class="kicker">Refunds &mdash; please read before you pay</p>
+          <p><strong>The software is non-refundable.</strong> Every package includes $4,800 of trading software: the Spreads bot, the Futures bot and Signal Pilot. That $4,800 of value is non-refundable once your access has been issued, and that applies to all three packages, whichever one you buy.</p>
+          <p style="margin-top:12px">The money back guarantee covers the <strong>education portion</strong> of the program only, and only where the conditions in the refund policy are met.</p>
+          <p class="small" style="margin-top:14px"><a href="https://www.universityofoptions.com/terms" rel="noopener">Terms &amp; conditions</a> &nbsp;&middot;&nbsp; <a href="https://www.universityofoptions.com/refund-policy" rel="noopener">Money back guarantee &amp; refund policy</a></p>
+        </div>
+
         <div class="card" style="margin-top:16px">
           <p class="kicker">What happens next</p>
           <p>You will get a receipt by email straight away, and someone from the team will be in touch the same business day to get your logins set up and book your onboarding call.</p>
@@ -124,6 +131,7 @@ src="https://www.facebook.com/tr?id={pixel}&ev=PageView&noscript=1"></noscript>
         <div class="co-payhead">
           <p class="kicker">Secure checkout</p>
           <p class="small">Card details are handled by our payment processor. We never see or store your card number.</p>
+          <p class="small co-agree">By completing this purchase you agree to the <a href="https://www.universityofoptions.com/terms" rel="noopener">terms and conditions</a> and the <a href="https://www.universityofoptions.com/refund-policy" rel="noopener">money back guarantee</a>. The $4,800 software portion of this package is <strong>non-refundable</strong>; the money back guarantee applies to the education portion only.</p>
         </div>
         <div class="payframe">
           <iframe src="https://link.fastpaydirect.com/payment-link/{link}"
@@ -176,7 +184,7 @@ src="https://www.facebook.com/tr?id={pixel}&ev=PageView&noscript=1"></noscript>
       <p><strong style="color:#8A9A92">Risk disclosure.</strong> University of Options provides education, trading tools and signals. Nothing we publish is personalised investment advice, and we are not acting as your broker, adviser or fiduciary.</p>
       <p>Options and futures trading involves substantial risk and is not suitable for every investor. You can lose more than your initial investment. Automated strategies do not remove that risk and can lose money in any market condition.</p>
       <p>Signals, indicators and picks are not guaranteed to be accurate or profitable. Signal Pilot does not auto-trade: you confirm every order, and fills are not guaranteed. An options-approved brokerage account is required.</p>
-      <p>By completing this purchase you agree to the terms and conditions, refund policy and disclaimers published at universityofoptions.com.</p>
+      <p>By completing this purchase you agree to the terms and conditions, the money back guarantee and refund policy, and the disclaimers published at universityofoptions.com. The $4,800 software portion included in every package is non-refundable; the money back guarantee applies to the education portion of the program only.</p>
       <p style="margin-top:16px">© 2026 University of Options. All rights reserved.</p>
     </div>
   </div>
@@ -198,6 +206,13 @@ CSS = """/* Checkout pages. Built by homepage/src/build_checkout.py - the colour
   padding:26px; display:block}
 .co-payhead{margin-bottom:18px}
 .co-payhead .small{color:var(--muted)}
+.co-agree{margin-top:12px; border-top:1px solid var(--line); padding-top:12px}
+.co-agree a{color:var(--green)}
+.co-agree strong{color:var(--amber)}
+.refundcard{border-color:#6A5A2A; background:#1A1710}
+.refundcard .kicker{color:var(--amber)}
+.refundcard strong{color:var(--light)}
+.refundcard a{color:var(--green)}
 /* The checkout form is a page of GHL's own, so it cannot tell us its height.
    These are fixed floors, set tall enough that the whole form fits without a
    scrollbar inside the frame. If GHL ever adds fields, raise them. */

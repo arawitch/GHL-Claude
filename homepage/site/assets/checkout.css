@@ -10,6 +10,13 @@
   padding:26px; display:block}
 .co-payhead{margin-bottom:18px}
 .co-payhead .small{color:var(--muted)}
+.co-agree{margin-top:12px; border-top:1px solid var(--line); padding-top:12px}
+.co-agree a{color:var(--green)}
+.co-agree strong{color:var(--amber)}
+.refundcard{border-color:#6A5A2A; background:#1A1710}
+.refundcard .kicker{color:var(--amber)}
+.refundcard strong{color:var(--light)}
+.refundcard a{color:var(--green)}
 /* The checkout form is a page of GHL's own, so it cannot tell us its height.
    These are fixed floors, set tall enough that the whole form fits without a
    scrollbar inside the frame. If GHL ever adds fields, raise them. */
