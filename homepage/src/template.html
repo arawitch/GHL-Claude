@@ -61,17 +61,23 @@ section.tight{padding:56px 0}
 /* nav */
 header{position:sticky; top:0; z-index:50; background:rgba(11,15,13,.92);
   backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
-.nav{display:flex; align-items:center; gap:24px; height:68px}
-.nav .brand{display:flex; align-items:center; gap:12px; text-decoration:none}
-.nav .brand img{height:30px; width:auto}
-.nav .brand span{font-family:'Space Grotesk',Arial,sans-serif; font-weight:600; font-size:15px;
-  letter-spacing:.09em; text-transform:uppercase; line-height:1.15; max-width:9ch}
-.nav .links{display:flex; gap:20px; margin-left:auto; font-size:14.5px; color:var(--muted); white-space:nowrap}
+.nav{display:flex; align-items:center; gap:28px; height:76px}
+.nav .brand{display:flex; align-items:center; gap:13px; text-decoration:none; flex:0 0 auto}
+.nav .brand img{height:34px; width:auto; display:block}
+.nav .brand span{font-family:'Space Grotesk',Arial,sans-serif; font-weight:600; font-size:14.5px;
+  letter-spacing:.15em; text-transform:uppercase; line-height:1; white-space:nowrap; color:var(--light)}
+.nav .links{display:flex; gap:19px; margin-left:auto; font-size:14.5px; color:var(--muted); white-space:nowrap}
 .nav .links a{text-decoration:none}
 .nav .links a:hover{color:var(--light)}
-@media(max-width:1180px){.nav .links a.opt{display:none}}
-@media(max-width:460px){.nav{gap:10px} .nav .brand img{height:26px} .nav .brand span{font-size:12px; letter-spacing:.06em} .nav .btn-sm{padding:9px 14px; font-size:13px}}
-@media(max-width:860px){.nav .links{display:none}}
+@media(max-width:1240px){.nav .links a.opt{display:none}}
+@media(max-width:1020px){.nav .links a.opt2{display:none}}
+@media(max-width:860px){.nav .links{display:none} .nav .navcta{margin-left:auto}}
+.navcta .short{display:none}
+@media(max-width:620px){.nav{gap:12px; height:66px} .nav .brand img{height:28px}
+  .nav .brand span{font-size:11.5px; letter-spacing:.1em} .nav .btn-sm{padding:9px 14px; font-size:13px}
+  .navcta .long{display:none} .navcta .short{display:inline}}
+@media(max-width:400px){.nav .brand span{font-size:10.5px; letter-spacing:.07em}}
+@media(max-width:330px){.nav .brand span{display:none}}
 
 /* buttons */
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
@@ -206,7 +212,7 @@ footer .cols{display:grid; grid-template-columns:repeat(5,1fr); gap:30px 28px}
 footer .cols > div:first-child{grid-column:1/-1; margin-bottom:12px}
 @media(max-width:980px){footer .cols{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){footer .cols{grid-template-columns:1fr}}
-footer img{height:54px; width:auto; opacity:.85; margin-bottom:16px}
+footer img{height:86px; width:auto; opacity:.92; margin-bottom:18px}
 footer a{color:var(--muted); text-decoration:none; display:block; margin-bottom:9px; font-size:15px}
 footer a:hover{color:var(--light)}
 .risk{margin-top:40px; padding-top:26px; border-top:1px solid var(--line); font-size:13px;
@@ -222,16 +228,14 @@ footer a:hover{color:var(--light)}
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="{{IMG_MARK}}" alt=""><span>University of Options</span></a>
     <nav class="links">
-      <a class="opt" href="#system">How it works</a>
+      <a class="opt2" href="#system">How it works</a>
       <a href="#signal-pilot">Signal Pilot</a>
-      <a class="opt" href="#results">Results</a>
       <a href="#packages">Packages</a>
-      <a href="#paying">Paying for it</a>
+      <a class="opt" href="#paying">Paying for it</a>
       <a class="opt" href="#funded">Funded trading</a>
       <a href="#free">Free resources</a>
-      <a href="#book">Book a call</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="#book">Book a strategy call</a>
+    <a class="btn btn-primary btn-sm navcta" href="#book"><span class="long">Book a strategy call</span><span class="short">Book a call</span></a>
   </div>
 </header>
 
