@@ -454,31 +454,28 @@ footer a:hover{color:var(--light)}
 <!-- RESULTS -->
 <section id="results">
   <div class="wrap">
-    <p class="eyebrow">Automated execution · [period to confirm]</p>
+    <p class="eyebrow">Automated execution</p>
     <h2>A real log, wins and losses both.</h2>
-    <div class="grid g4" style="margin-top:30px">
-      <div class="card center"><p class="num">135</p><p style="margin-top:8px">trades taken</p></div>
-      <div class="card center"><p class="num">73.3%</p><p style="margin-top:8px">finished as wins</p></div>
-      <div class="card center"><p class="num">+$67</p><p style="margin-top:8px">average win</p></div>
-      <div class="card center"><p class="num" style="color:var(--red)">−$76</p><p style="margin-top:8px">average loss</p></div>
-    </div>
-    <div class="split top" style="margin-top:34px">
-      <div>
-        <h3>By strategy</h3>
-        <table>
-          <tr><th>Strategy</th><th>Trades</th><th>Win rate</th><th class="r">Net</th></tr>
-          <tr><td>Put credit spread</td><td>57</td><td>89%</td><td class="r pos">+$2,577</td></tr>
-          <tr><td>Call credit spread</td><td>46</td><td>67%</td><td class="r pos">+$1,285</td></tr>
-          <tr><td>ORB credit spread</td><td>17</td><td>59%</td><td class="r pos">+$223</td></tr>
-          <tr><td>Iron butterfly</td><td>15</td><td>47%</td><td class="r neg">−$135</td></tr>
-        </table>
+    <p class="lede">Every trade the bots take is written to the log automatically &mdash; entry, exit and outcome, winners and losers side by side. Nothing is picked out afterwards to make the record look better than it was.</p>
+    <div class="grid g3" style="margin-top:30px">
+      <div class="card">
+        <p class="kicker">Every trade</p>
+        <p style="color:var(--light); font-size:17px">Positions are logged as they are taken, by the software, not chosen by hand later.</p>
       </div>
       <div class="card">
-        <p class="kicker">Why we show the loss column</p>
-        <p style="color:var(--light); font-size:17px">The average loss here is bigger than the average win. The strategy works because it wins far more often than it loses — not because every trade is a winner. Anyone selling you the other story is selling you something else.</p>
+        <p class="kicker">Losses included</p>
+        <p style="color:var(--light); font-size:17px">The losing trades sit in the same log as the winning ones, in the same columns.</p>
+      </div>
+      <div class="card">
+        <p class="kicker">See it yourself</p>
+        <p style="color:var(--light); font-size:17px">Ask on your strategy call and we will walk you through the current log live, trade by trade.</p>
       </div>
     </div>
-    <p class="small" style="margin-top:22px">Figures are from the automated execution log for [period to confirm], on a single-contract basis, and include losing trades. Past performance does not indicate future results. Trading involves risk, including loss of principal.</p>
+    <div class="card" style="margin-top:24px">
+      <p class="kicker">Why we show the loss column</p>
+      <p style="color:var(--light); font-size:17px">These are credit spread strategies, so a losing trade is usually larger than a winning one. The approach works by winning far more often than it loses &mdash; not because every trade is a winner. Anyone selling you the other story is selling you something else.</p>
+    </div>
+    <p class="small" style="margin-top:22px">Trading involves risk, including loss of principal. Past performance does not indicate future results. Nothing here is a promise or projection of future performance.</p>
   </div>
 </section>
 
