@@ -48,7 +48,8 @@ class GHLScopeError(GHLError):
 #   * a query that ran too long -> {"message":"Command timed out"}
 #   * a spurious token rejection mid-run, on a token valid either side of it
 #   * a missing scope -> retrying never helps, and the fix is a new token
-TRANSIENT_401 = ("command timed out", "invalid private integration token")
+TRANSIENT_401 = ("command timed out", "invalid private integration token",
+                 "conversations_no_required_permissions")
 SCOPE_401 = "not authorized for this scope"
 
 
@@ -116,6 +117,10 @@ class GHLClient:
             #   {"message": "Command timed out"}                (slow query)
             #   {"message": "Invalid Private Integration token"} (mid-run, on a
             #       token that worked seconds before and seconds after)
+            #   {"canonicalCode": "CONVERSATIONS_NO_REQUIRED_PERMISSIONS"}
+            #       (2026-12-14: failed three consecutive dashboard runs, each on
+            #       a DIFFERENT conversation, and every one of those conversations
+            #       read fine on a direct retry with the same token seconds later)
             #
             # The second is the dangerous one: it reads as a revoked token, so it
             # invites re-issuing credentials to fix a blip. On 2026-07-30 it
