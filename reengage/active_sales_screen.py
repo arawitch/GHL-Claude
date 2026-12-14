@@ -73,6 +73,40 @@ def two_way_recently(messages: Iterable[dict], now: _dt.datetime | None = None,
     return False
 
 
+# A manual send from the GHL app carries source "app" and the sending user's
+# id. A workflow send carries source "workflow" - and, confusingly, ALSO carries
+# a userId (the contact's assigned rep), so userId alone cannot tell them apart.
+# Only `source` can.
+MANUAL_SOURCES = ("app",)
+
+
+def rep_texted_recently(messages: Iterable[dict], now: _dt.datetime | None = None,
+                        hours: int = 72) -> _dt.datetime | None:
+    """When a human last typed an SMS to this lead, or None.
+
+    This is the signal Darren asked for on 2026-12-14: Arturo Ledesma cancelled,
+    Darren answered him personally at 05:33, and the bot answered the same
+    cancellation at 06:21 with a different calendar link. A rep touching the
+    thread by hand means the lead is theirs now.
+    """
+    now = now or _dt.datetime.now(_dt.timezone.utc)
+    cutoff = now - _dt.timedelta(hours=hours)
+    latest = None
+    for m in messages or []:
+        if m.get("direction") != "outbound":
+            continue
+        if m.get("source") not in MANUAL_SOURCES:
+            continue
+        if not m.get("userId"):
+            continue
+        when = _parse(m.get("dateAdded"))
+        if when is None or when < cutoff:
+            continue
+        if latest is None or when > latest:
+            latest = when
+    return latest
+
+
 def is_rep_working_them(contact: dict, messages: Iterable[dict],
                         now: _dt.datetime | None = None) -> str | None:
     """Reason to skip this contact, or None when the bot may have them.
