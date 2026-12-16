@@ -46,7 +46,7 @@ p{margin:0}
 a{color:inherit}
 img{max-width:100%; display:block}
 .wrap{max-width:var(--max); margin:0 auto; padding:0 24px}
-section{padding:84px 0; scroll-margin-top:178px}
+section{padding:84px 0; scroll-margin-top:100px}
 section.tight{padding:56px 0}
 .alt{background:var(--ink2)}
 .deep{background:var(--green-deep)}
@@ -61,9 +61,14 @@ section.tight{padding:56px 0}
 /* nav */
 header{position:sticky; top:0; z-index:50; background:rgba(11,15,13,.92);
   backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
-.nav{display:flex; align-items:center; gap:28px; height:168px}
+/* The logo is shown large at the top of the page and shrinks once you scroll,
+   so the sticky bar does not eat the screen. header.compact is set by the
+   script at the foot of the page; without it the large size simply stays. */
+.nav{display:flex; align-items:center; gap:28px; height:244px; transition:height .22s ease}
 .nav .brand{display:flex; align-items:center; text-decoration:none; flex:0 0 auto}
-.nav .brand img{height:144px; width:auto; display:block}
+.nav .brand img{height:204px; width:auto; display:block; transition:height .22s ease}
+header.compact .nav{height:88px}
+header.compact .nav .brand img{height:66px}
 .nav .links{display:flex; gap:19px; margin-left:auto; font-size:14.5px; color:var(--muted); white-space:nowrap}
 .nav .links a{text-decoration:none}
 .nav .links a:hover{color:var(--light)}
@@ -71,7 +76,8 @@ header{position:sticky; top:0; z-index:50; background:rgba(11,15,13,.92);
 @media(max-width:1020px){.nav .links a.opt2{display:none}}
 @media(max-width:860px){.nav .links{display:none} .nav .navcta{margin-left:auto}}
 .navcta .short{display:none}
-@media(max-width:620px){.nav{gap:12px; height:130px} .nav .brand img{height:112px}
+@media(max-width:620px){.nav{gap:12px; height:176px} .nav .brand img{height:146px}
+  header.compact .nav{height:74px} header.compact .nav .brand img{height:58px}
   .nav .btn-sm{padding:9px 14px; font-size:13px}
   .navcta .long{display:none} .navcta .short{display:inline}}
 
@@ -887,6 +893,17 @@ footer a:hover{color:var(--light)}
 </footer>
 
 <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+
+<script>
+/* shrink the header logo once the page is scrolled */
+(function(){
+  var h = document.querySelector('header');
+  if (!h) return;
+  var set = function(){ h.classList.toggle('compact', window.scrollY > 40); };
+  set();
+  window.addEventListener('scroll', set, {passive:true});
+})();
+</script>
 
 <div class="stickybar">
   <a class="btn btn-ghost" href="https://course.signalpilot.bot/credit-spreads" rel="noopener">Free course</a>

@@ -689,6 +689,17 @@ src="https://www.facebook.com/tr?id=577320660979506&ev=PageView&noscript=1"></no
 
 <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
 
+<script>
+/* shrink the header logo once the page is scrolled */
+(function(){
+  var h = document.querySelector('header');
+  if (!h) return;
+  var set = function(){ h.classList.toggle('compact', window.scrollY > 40); };
+  set();
+  window.addEventListener('scroll', set, {passive:true});
+})();
+</script>
+
 <div class="stickybar">
   <a class="btn btn-ghost" href="https://course.signalpilot.bot/credit-spreads" rel="noopener">Free course</a>
   <a class="btn btn-primary" href="#book">Book a call</a>
