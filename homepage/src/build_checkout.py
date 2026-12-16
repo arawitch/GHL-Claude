@@ -184,16 +184,6 @@ src="https://www.facebook.com/tr?id={pixel}&ev=PageView&noscript=1"></noscript>
   </div>
 </footer>
 
-<script>
-(function(){{
-  var h = document.querySelector('header');
-  if (!h) return;
-  var set = function(){{ h.classList.toggle('compact', window.scrollY > 40); }};
-  set();
-  window.addEventListener('scroll', set, {{passive:true}});
-}})();
-</script>
-
 </body>
 </html>
 """
