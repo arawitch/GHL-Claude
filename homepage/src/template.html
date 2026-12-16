@@ -46,7 +46,7 @@ p{margin:0}
 a{color:inherit}
 img{max-width:100%; display:block}
 .wrap{max-width:var(--max); margin:0 auto; padding:0 24px}
-section{padding:84px 0; scroll-margin-top:86px}
+section{padding:84px 0; scroll-margin-top:106px}
 section.tight{padding:56px 0}
 .alt{background:var(--ink2)}
 .deep{background:var(--green-deep)}
@@ -61,11 +61,9 @@ section.tight{padding:56px 0}
 /* nav */
 header{position:sticky; top:0; z-index:50; background:rgba(11,15,13,.92);
   backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
-.nav{display:flex; align-items:center; gap:28px; height:76px}
-.nav .brand{display:flex; align-items:center; gap:13px; text-decoration:none; flex:0 0 auto}
-.nav .brand img{height:34px; width:auto; display:block}
-.nav .brand span{font-family:'Space Grotesk',Arial,sans-serif; font-weight:600; font-size:14.5px;
-  letter-spacing:.15em; text-transform:uppercase; line-height:1; white-space:nowrap; color:var(--light)}
+.nav{display:flex; align-items:center; gap:28px; height:96px}
+.nav .brand{display:flex; align-items:center; text-decoration:none; flex:0 0 auto}
+.nav .brand img{height:72px; width:auto; display:block}
 .nav .links{display:flex; gap:19px; margin-left:auto; font-size:14.5px; color:var(--muted); white-space:nowrap}
 .nav .links a{text-decoration:none}
 .nav .links a:hover{color:var(--light)}
@@ -73,11 +71,9 @@ header{position:sticky; top:0; z-index:50; background:rgba(11,15,13,.92);
 @media(max-width:1020px){.nav .links a.opt2{display:none}}
 @media(max-width:860px){.nav .links{display:none} .nav .navcta{margin-left:auto}}
 .navcta .short{display:none}
-@media(max-width:620px){.nav{gap:12px; height:66px} .nav .brand img{height:28px}
-  .nav .brand span{font-size:11.5px; letter-spacing:.1em} .nav .btn-sm{padding:9px 14px; font-size:13px}
+@media(max-width:620px){.nav{gap:12px; height:76px} .nav .brand img{height:56px}
+  .nav .btn-sm{padding:9px 14px; font-size:13px}
   .navcta .long{display:none} .navcta .short{display:inline}}
-@media(max-width:400px){.nav .brand span{font-size:10.5px; letter-spacing:.07em}}
-@media(max-width:330px){.nav .brand span{display:none}}
 
 /* buttons */
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
@@ -233,7 +229,7 @@ footer a:hover{color:var(--light)}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><img src="{{IMG_MARK}}" alt=""><span>University of Options</span></a>
+    <a class="brand" href="#top"><img src="{{IMG_LOGO}}" alt="University of Options"></a>
     <nav class="links">
       <a class="opt2" href="#system">How it works</a>
       <a href="#signal-pilot">Signal Pilot</a>
@@ -871,7 +867,6 @@ footer a:hover{color:var(--light)}
         <a href="https://www.universityofoptions.com/terms" rel="noopener">Terms &amp; conditions</a>
         <a href="https://www.universityofoptions.com/privacy" rel="noopener">Privacy policy</a>
         <a href="https://www.universityofoptions.com/disclaimer" rel="noopener">Disclaimers</a>
-        <a href="https://www.universityofoptions.com/refund-policy" rel="noopener">Refund policy</a>
       </div>
       <div>
         <p style="font-family:'Space Grotesk',Arial,sans-serif; font-weight:600; margin-bottom:14px">Follow</p>

@@ -81,7 +81,7 @@ src="https://www.facebook.com/tr?id={pixel}&ev=PageView&noscript=1"></noscript>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/"><img src="/assets/mark.png" alt=""><span>University of Options</span></a>
+    <a class="brand" href="/"><img src="/assets/logo.png" alt="University of Options"></a>
     <nav class="links"><a href="/#packages">All packages</a><a href="/#paying">Paying for it</a><a href="/#book">Book a call first</a></nav>
     <a class="btn btn-ghost btn-sm" href="/#packages">Back to packages</a>
   </div>
@@ -165,7 +165,6 @@ src="https://www.facebook.com/tr?id={pixel}&ev=PageView&noscript=1"></noscript>
         <a href="https://www.universityofoptions.com/terms" rel="noopener">Terms &amp; conditions</a>
         <a href="https://www.universityofoptions.com/privacy" rel="noopener">Privacy policy</a>
         <a href="https://www.universityofoptions.com/disclaimer" rel="noopener">Disclaimers</a>
-        <a href="https://www.universityofoptions.com/refund-policy" rel="noopener">Refund policy</a>
       </div>
       <div>
         <p style="font-family:'Space Grotesk',Arial,sans-serif; font-weight:600; margin-bottom:14px">Follow</p>
