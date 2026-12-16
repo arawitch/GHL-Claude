@@ -1,0 +1,13 @@
+# This repo holds the University of Options home page as a plain static site
+# under homepage/site. Press Run to preview it, Publish to put it live.
+
+modules = ["python-3.11"]
+run = "cd homepage/site && python3 -m http.server 5000 --bind 0.0.0.0"
+
+[deployment]
+deploymentTarget = "static"
+publicDir = "homepage/site"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
