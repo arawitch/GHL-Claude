@@ -48,6 +48,24 @@ header{position:sticky; top:0; z-index:50; background:rgba(11,15,13,.92);
   .nav .btn-sm{padding:9px 14px; font-size:13px}
   .navcta .long{display:none} .navcta .short{display:inline}}
 
+/* mobile menu */
+.navtog{position:absolute; opacity:0; pointer-events:none}
+.burger{display:none; flex-direction:column; justify-content:center; gap:5px;
+  width:44px; height:44px; padding:0 10px; margin-left:4px; cursor:pointer; flex:none}
+.burger span{display:block; height:2px; background:var(--light); border-radius:2px;
+  transition:transform .18s ease, opacity .18s ease}
+.mobnav{display:none; border-top:1px solid var(--line); background:rgba(11,15,13,.98)}
+.mobnav a{display:block; padding:15px 24px; text-decoration:none; color:var(--light);
+  font-size:17px; border-bottom:1px solid var(--line)}
+.mobnav a:last-child{border-bottom:none; color:var(--green); font-weight:600}
+@media(max-width:860px){
+  .burger{display:flex}
+  .navtog:checked ~ .mobnav{display:block}
+  .navtog:checked ~ .wrap .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .navtog:checked ~ .wrap .burger span:nth-child(2){opacity:0}
+  .navtog:checked ~ .wrap .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+
 /* buttons */
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
   font-family:'Space Grotesk',Arial,sans-serif; font-weight:600; font-size:16px;
@@ -134,6 +152,7 @@ ul.ticks li::before{content:""; position:absolute; left:0; top:9px; width:8px; h
 .pkg .note{font-size:14px; color:var(--muted); margin-top:6px; margin-bottom:18px}
 
 /* table */
+.tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
 table{width:100%; border-collapse:collapse; font-size:16px; margin-top:8px}
 th,td{text-align:left; padding:13px 10px; border-bottom:1px solid var(--line)}
 th{font-family:'Space Grotesk',Arial,sans-serif; font-size:13px; letter-spacing:.1em;
@@ -194,5 +213,38 @@ footer a:hover{color:var(--light)}
 .risk{margin-top:40px; padding-top:26px; border-top:1px solid var(--line); font-size:13px;
   color:#65756D; line-height:1.65; max-width:none}
 .risk p + p{margin-top:10px}
+
+/* phones: tighter rhythm, bigger tap targets */
+@media(max-width:620px){
+  section{padding:54px 0; scroll-margin-top:92px}
+  section.tight{padding:38px 0}
+  .hero{padding:56px 0 46px}
+  .wrap{padding:0 20px}
+  .grid{gap:14px}
+  .card{padding:22px; border-radius:14px}
+  .pkg{padding:24px}
+  .pkg .tag{left:24px}
+  .pricecard{padding:26px}
+  .bignum{font-size:54px}
+  .quote{padding:20px}
+  .steps{gap:16px}
+  .split{gap:28px}
+  ul.ticks{gap:10px; margin-top:18px}
+  .cta-row{gap:10px; margin-top:24px}
+  .cta-row .btn{flex:1 1 100%; padding:15px 20px}
+  .press{gap:18px 22px; font-size:14px}
+  .trust{gap:10px 20px; margin-top:26px}
+  table{font-size:15px}
+  th,td{padding:11px 7px}
+  th{font-size:11.5px; letter-spacing:.06em}
+  details{padding:16px 0}
+  details summary{font-size:17px}
+  footer{padding:40px 0 56px}
+  footer .cols{gap:22px 20px}
+  footer img{height:70px; margin-bottom:14px}
+  .risk{margin-top:28px; padding-top:20px}
+}
+@media(max-width:560px){footer .cols{grid-template-columns:repeat(2,1fr)}
+  footer .cols > div:first-child{grid-column:1/-1}}
 
 @media (prefers-reduced-motion: reduce){ *{transition:none !important} html{scroll-behavior:auto} }

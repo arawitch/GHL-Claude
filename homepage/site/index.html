@@ -29,6 +29,7 @@ src="https://www.facebook.com/tr?id=577320660979506&ev=PageView&noscript=1"></no
 <body id="top">
 
 <header>
+  <input type="checkbox" id="navtog" class="navtog" aria-hidden="true" tabindex="-1">
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="/assets/logo.png" alt="University of Options"></a>
     <nav class="links">
@@ -40,7 +41,17 @@ src="https://www.facebook.com/tr?id=577320660979506&ev=PageView&noscript=1"></no
       <a href="#free">Free resources</a>
     </nav>
     <a class="btn btn-primary btn-sm navcta" href="#book"><span class="long">Book a strategy call</span><span class="short">Book a call</span></a>
+    <label class="burger" for="navtog" role="button" aria-label="Menu"><span></span><span></span><span></span></label>
   </div>
+  <nav class="mobnav">
+    <a href="#system">How it works</a>
+    <a href="#signal-pilot">Signal Pilot</a>
+    <a href="#packages">Packages</a>
+    <a href="#paying">Paying for it</a>
+    <a href="#funded">Funded trading</a>
+    <a href="#free">Free resources</a>
+    <a href="#book">Book a strategy call</a>
+  </nav>
 </header>
 
 <!-- HERO -->
@@ -305,6 +316,7 @@ src="https://www.facebook.com/tr?id=577320660979506&ev=PageView&noscript=1"></no
         </div>
       </div>
       <div>
+        <div class="tablewrap">
         <table>
           <tr><th>Week</th><th>Contracts</th><th>Weekly net</th><th class="r">Equity</th></tr>
           <tr><td>1</td><td>1</td><td class="pos">+$375</td><td class="r">$3,375</td></tr>
@@ -315,6 +327,7 @@ src="https://www.facebook.com/tr?id=577320660979506&ev=PageView&noscript=1"></no
           <tr><td>6</td><td>12</td><td class="pos">+$4,500</td><td class="r">$13,125</td></tr>
           <tr><td>7</td><td>20</td><td class="pos">+$7,500</td><td class="r">$20,625</td></tr>
         </table>
+        </div>
       </div>
     </div>
     <p class="small" style="margin-top:22px">This table is a hypothetical illustration of a position-sizing rule, not a record of any account. The assumed 75% win rate is an input, not a result we are promising. Compounding magnifies losses exactly as it magnifies gains, and a run of losing weeks reverses this table. No outcome is guaranteed.</p>
@@ -694,5 +707,9 @@ src="https://www.facebook.com/tr?id=577320660979506&ev=PageView&noscript=1"></no
   <a class="btn btn-primary" href="#book">Book a call</a>
 </div>
 
+<script>
+(function(){var t=document.getElementById('navtog');if(!t)return;
+document.querySelectorAll('.mobnav a').forEach(function(a){a.addEventListener('click',function(){t.checked=false});});})();
+</script>
 </body>
 </html>
