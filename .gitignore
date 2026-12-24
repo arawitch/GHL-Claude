@@ -21,3 +21,6 @@ replay-click-followup.pdf
 
 # Dashboard collector output — regenerated each run
 dashout/
+
+# scratch staging for dashboard artifact writes (not source)
+.dashstage/
