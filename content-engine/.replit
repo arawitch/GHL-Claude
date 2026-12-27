@@ -1,0 +1,15 @@
+run = "python3 main.py"
+entrypoint = "main.py"
+modules = ["python-3.12"]
+
+[nix]
+channel = "stable-24_05"
+packages = ["ffmpeg-full"]
+
+[deployment]
+run = ["sh", "-c", "gunicorn -w 2 -b 0.0.0.0:8080 --timeout 1800 main:app"]
+deploymentTarget = "cloudrun"
+
+[[ports]]
+localPort = 8080
+externalPort = 80
