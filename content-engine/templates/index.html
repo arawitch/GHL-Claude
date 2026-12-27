@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UOO Content Engine</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>UOO <span>Content Engine</span></h1>
+  <nav id="nav">
+    <button data-screen="library" class="on">Library</button>
+    <button data-screen="suggestions">Suggestions</button>
+    <button data-screen="drafts">Drafts</button>
+    <button data-screen="calendar">Calendar</button>
+    <button data-screen="trends">Trends</button>
+    <button data-screen="ideas">Film this</button>
+    <button data-screen="plan">Plan</button>
+    <button data-screen="settings">Settings</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="keys" id="keys"></div>
+</header>
+
+<main>
+
+  <!-- LIBRARY -->
+  <section class="screen on" id="screen-library">
+    <h2 class="screen-title">Library</h2>
+    <p class="lede">Drop a video in. Submagic transcribes it and finds the moments worth cutting, then Claude turns those into suggestions you can approve.</p>
+
+    <div class="card">
+      <h3>Add a video</h3>
+      <div class="grid2">
+        <div>
+          <label class="field"><span>Upload a file (MP4 or MOV)</span>
+            <input type="file" id="up-file" accept="video/mp4,video/quicktime">
+          </label>
+          <label class="field"><span>Title</span><input type="text" id="up-title" placeholder="Dec 26 - credit spreads batch"></label>
+          <button class="btn" id="up-go">Upload and analyse</button>
+        </div>
+        <div>
+          <label class="field"><span>…or a public video URL</span>
+            <input type="url" id="up-url" placeholder="https://…/video.mp4">
+          </label>
+          <label class="field"><span>Note to Claude (optional)</span>
+            <input type="text" id="up-note" placeholder="This is the long one from the batch day">
+          </label>
+          <button class="btn ghost" id="up-url-go">Pull from URL</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="asset-list"></div>
+  </section>
+
+  <!-- SUGGESTIONS -->
+  <section class="screen" id="screen-suggestions">
+    <h2 class="screen-title">Suggestions</h2>
+    <p class="lede">Each card is one piece of content, with the edits Claude wants applied. Approving a card re-renders it in Submagic with exactly those settings — the finished file comes back here.</p>
+    <div class="row" style="margin-bottom:14px">
+      <select id="sugg-filter" style="width:200px">
+        <option value="pending">Waiting on you</option>
+        <option value="applied">Approved</option>
+        <option value="skipped">Skipped</option>
+        <option value="failed">Failed</option>
+        <option value="all">All</option>
+      </select>
+      <button class="btn ghost small" id="sugg-refresh">Refresh</button>
+      <button class="btn ghost small" id="render-sync">Check renders</button>
+    </div>
+    <div id="sugg-list"></div>
+  </section>
+
+  <!-- DRAFTS -->
+  <section class="screen" id="screen-drafts">
+    <h2 class="screen-title">Drafts</h2>
+    <p class="lede">One approved clip becomes a post per platform, written separately for each. Edit the copy, pick a time, and it goes into the GHL scheduler.</p>
+    <div class="row" style="margin-bottom:14px">
+      <select id="draft-filter" style="width:200px">
+        <option value="draft">Drafts</option>
+        <option value="scheduled">Scheduled</option>
+        <option value="published">Published</option>
+        <option value="failed">Failed</option>
+        <option value="">All</option>
+      </select>
+      <button class="btn ghost small" id="draft-refresh">Refresh</button>
+    </div>
+    <div id="draft-list"></div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="screen" id="screen-calendar">
+    <h2 class="screen-title">Calendar</h2>
+    <p class="lede">What is queued, what has gone out, and which batch days are coming.</p>
+    <div id="cal-wrap"></div>
+  </section>
+
+  <!-- TRENDS -->
+  <section class="screen" id="screen-trends">
+    <h2 class="screen-title">Trends</h2>
+    <p class="lede">YouTube pulls automatically. TikTok sounds and hashtags come in from a browser pull or a paid scraper — there is no honest free API for them.</p>
+    <div class="row" style="margin-bottom:14px">
+      <button class="btn" id="trend-refresh">Refresh YouTube</button>
+      <span class="muted small" id="trend-status"></span>
+    </div>
+    <div id="trend-list"></div>
+  </section>
+
+  <!-- IDEAS -->
+  <section class="screen" id="screen-ideas">
+    <h2 class="screen-title">Film this</h2>
+    <p class="lede">The shot list. Specific things to record, built from what is trending, what you have already posted, and what UOO is pushing this week.</p>
+    <div class="row" style="margin-bottom:14px">
+      <input type="text" id="idea-focus" placeholder="What are we pushing this week? (blank = the free credit spreads course)" style="max-width:520px">
+      <button class="btn" id="idea-go">Write this week's list</button>
+      <button class="btn ghost" id="idea-fill">Drop these into the next batch day</button>
+    </div>
+    <div id="idea-list"></div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="screen" id="screen-plan">
+    <h2 class="screen-title">Plan</h2>
+    <p class="lede">Batch filming days and what is booked against each one. Two long-form per batch day, because posting one a week off a fortnightly batch needs two in the can.</p>
+    <div id="plan-wrap"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="screen" id="screen-settings">
+    <h2 class="screen-title">Settings</h2>
+    <p class="lede">Who the brand is, which account each platform posts from, and how often you film.</p>
+    <div id="settings-wrap"></div>
+  </section>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
